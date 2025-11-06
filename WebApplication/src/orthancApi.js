@@ -736,6 +736,11 @@ export default {
         // stl/app/o3dv.html
         // stl/app/three.html
     },
+    getWeasisViewerUrl(level, resourceDicomUid) {
+        const parts = ["$dicom:rs", "--url", `"${window.location.origin}/dicom-web"`, "-r", `"studyUID=${resourceDicomUid}"`];
+        const url = "weasis://?" + parts.map(v => encodeURIComponent(v)).join("+");
+        return url
+    },
     getInstancePreviewUrl(orthancId) {
         return orthancApiUrl + "instances/" + orthancId + "/preview";
     },
