@@ -572,8 +572,13 @@ export default {
             return this.studiesSourceType == SourceType.LOCAL_ORTHANC;
         },
         weasisViewerUrl() {
-        console.log('xxx',this.selectedStudiesDicomIds)
-            return api.getWeasisViewerUrl(this.resourceLevel, this.resourceDicomUid);
+            if (this.resourceLevel == 'bulk') {
+                const selectedStudiesDicomIds = this.selectedStudies.map(s => s['MainDicomTags']['StudyInstanceUID']);
+                const url = api.getWeasisViewerUrlForBulkStudies(selectedStudiesDicomIds);
+                return url;
+            } else {
+                return api.getWeasisViewerUrl(this.resourceLevel, this.resourceDicomUid);
+            }
         },
         hasWeasisViewerButton() {
             return this.studiesSourceType == SourceType.LOCAL_ORTHANC &&

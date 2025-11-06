@@ -741,6 +741,12 @@ export default {
         const url = "weasis://?" + parts.map(v => encodeURIComponent(v)).join("+");
         return url
     },
+    getWeasisViewerUrlForBulkStudies(studiesDicomIds) {
+        const studyUids = studiesDicomIds.join(",");
+        const parts = ["$dicom:rs", "--url", `"${window.location.origin}/dicom-web"`, "-r", `"studyUID=${studyUids}"`];
+        const url = "weasis://?" + parts.map(v => encodeURIComponent(v)).join("+");
+        return url
+    },
     getInstancePreviewUrl(orthancId) {
         return orthancApiUrl + "instances/" + orthancId + "/preview";
     },
